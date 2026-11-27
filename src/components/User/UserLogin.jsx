@@ -44,7 +44,7 @@ export default function UserLogin(){
                     await alertError(errorMessages);
                 } else {
                 // Kalau error-nya bukan dari validasi (misal server down), tampilkan message
-                 await alertError(responseBody.message || "Registration failed");
+                 await alertError(responseBody.message || "Login failed");
             }
         }
     }
