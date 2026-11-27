@@ -65,3 +65,13 @@ export const userUpdatePassword = async (token, {password}) => {
     })
 }
 
+export const userLogout = async (token) => {
+    return await fetch(`${import.meta.env.VITE_API_PATH}/users/logout`, {
+        method: 'DELETE',
+        headers: {
+            'Accept': 'appclication/json',
+            'Authorization': token
+        }
+    })
+}
+

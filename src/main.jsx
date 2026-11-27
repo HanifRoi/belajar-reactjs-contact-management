@@ -6,6 +6,7 @@ import UserRegister from './components/User/UserRegister'
 import UserLogin from './components/User/UserLogin'
 import DashboardLayout from './components/DashboardLayout'
 import UserProfile from './components/User/UserProfile'
+import UserLogout from './components/User/UserLogout'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
@@ -17,7 +18,8 @@ createRoot(document.getElementById('root')).render(
 
         <Route path="/dashboard" element={<DashboardLayout/>}>
           <Route path="contacts" element={<div>Contact</div>}/> 
-          <Route path="users/profile" element={<UserProfile/>}/>  
+          <Route path="users/profile" element={<UserProfile/>}/>
+          <Route path="users/logout" element={<UserLogout/>}/>  
         </Route>
       </Routes>
     </BrowserRouter>
