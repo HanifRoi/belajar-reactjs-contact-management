@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useEffectOnce, useLocalStorage } from "react-use";
-import { contactList } from "../../lib/api/ContactApi";
-import { alertError } from "../../lib/Alert";
+import { contactDelete, contactList } from "../../lib/api/ContactApi";
+import { alertConfirm, alertError, alertSuccess } from "../../lib/Alert";
 import { Link } from "react-router";
 
 
@@ -33,6 +33,31 @@ export default function ContactList(){
         e.preventDefault();
         setPage(1);
         setReload(!reload);
+    }
+
+    async function hadleContactDelete(id) {
+        if(!await alertConfirm("Are you sure want to delete?")){
+            return;
+        }
+
+        const response = await contactDelete(token,{id});
+        const responseBody = await response.json();
+        console.log(responseBody);
+
+        if(response.status === 200){
+            await alertSuccess("Contact deleted successfully");
+            setReload(!reload);
+        }else {
+                    // Kita ambil isi dari object errors, ubah jadi array, lalu gabungkan pakai koma
+                if (responseBody.errors) {
+                    const errorMessages = Object.values(responseBody.errors).flat().join(", ");
+                    await alertError(errorMessages);
+                } else {
+                // Kalau error-nya bukan dari validasi (misal server down), tampilkan message
+                 await alertError(responseBody.message || "Delete failed");
+                }
+            }
+
     }
 
     async function fetchContacts() {
@@ -207,7 +232,9 @@ export default function ContactList(){
                             <Link to={`/dashboar/contacts/${contact.id}/edit`} className="px-4 py-2 bg-gradient text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center">
                                 <i className="fas fa-edit mr-2" /> Edit
                             </Link>
-                            <button className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center">
+                            <button className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center" onClick={
+                                () => hadleContactDelete(contact.id)
+                            }>
                                 <i className="fas fa-trash-alt mr-2" /> Delete
                             </button>
                             </div>
