@@ -184,7 +184,7 @@ export default function ContactList(){
                     <div className="flex flex-col items-center justify-center h-full text-center">
                     <div className="w-20 h-20 bg-gradient rounded-full flex items-center justify-center mb-5 shadow-lg transform transition-transform duration-300 hover:scale-110">
                         <i className="fas fa-user-plus text-3xl text-white" />
-                    </div>
+                    </div>  
                     <h2 className="text-xl font-semibold text-white mb-3">Create New Contact</h2>
                     <p className="text-gray-300">Add a new contact to your list</p>
                     </div>
@@ -229,7 +229,7 @@ export default function ContactList(){
                             </div>
                             </Link>
                             <div className="mt-4 flex justify-end space-x-3">
-                            <Link to={`/dashboar/contacts/${contact.id}/edit`} className="px-4 py-2 bg-gradient text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center">
+                            <Link to={`/dashboard/contacts/${contact.id}/edit`} className="px-4 py-2 bg-gradient text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center">
                                 <i className="fas fa-edit mr-2" /> Edit
                             </Link>
                             <button className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center" onClick={
